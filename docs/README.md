@@ -8,5 +8,4 @@ RegexTester is one of [Richèl Bilderbeek's tools](https://richelbilderbeek.gith
 
 ## Links
 
-- [Source code](https://github.com/richelbilderbeek/RegexTester)
 - [Richèl Bilderbeek's tools](https://richelbilderbeek.github.io/tools/)
