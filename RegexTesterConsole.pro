@@ -5,7 +5,8 @@ include(../RibiClasses/CppMenuDialog/CppMenuDialog.pri)
 include(../RibiClasses/CppRibiRegex/CppRibiRegex.pri)
 include(../RegexTester/RegexTesterConsole.pri)
 
-SOURCES += main.cpp
+SOURCES += main.cpp regextesterconsole.cpp
+HEADERS += regextesterconsole.h
 
 QMAKE_CXXFLAGS += -Wall -Wextra -Werror
 

@@ -4,15 +4,10 @@
 #include <iostream>
 
 
-int ribi::RegexTesterMenuDialog::ExecuteSpecific(const std::vector<std::string>& argv) noexcept
+int ribi::RegexTesterMenuDialog::ExecuteSpecific(const std::vector<std::string>&) noexcept
 {
-  const int argc = static_cast<int>(argv.size());
-  if (argc == 1)
-  {
-    std::cout << GetHelp() << '\n';
-    return 1;
-  }
-  assert(!"TODO");
+  //This menu has no command-line options of its own
+  std::cout << GetHelp() << '\n';
   return 1;
 }
 

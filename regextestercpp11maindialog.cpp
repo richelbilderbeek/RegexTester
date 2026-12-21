@@ -17,41 +17,28 @@ std::vector<std::string> ribi::RegexTesterCpp11MainDialog::GetRegexMatches(
   const std::string& r) const
 {
   if (!this->GetRegexValid(r)) return std::vector<std::string>();
-  return GetRegexMatches(s,std::regex(r, std::regex_constants::basic));
+  return GetRegexMatches(s,std::regex(r));
 }
 
 //From http://www.richelbilderbeek.nl/CppGetRegexMatches.htm
 std::vector<std::string> ribi::RegexTesterCpp11MainDialog::GetRegexMatches(
-  const std::string& /* s */,
-  const std::regex& /* r */) const
+  const std::string& s,
+  const std::regex& r) const
 {
   std::vector<std::string> v;
-
-  /* COMPILES, BUT NOT SUPPORTED
-  std::string::const_iterator start = s.begin();
-  const std::string::const_iterator end = s.end();
-  std::match_results<std::string::const_iterator> what;
-  std::regex_constants::match_flag_type flags = std::regex_constants::match_default;
-  while(std::regex_search(start, end, what, r, flags))
+  const std::sregex_iterator end;
+  for (std::sregex_iterator i(s.begin(), s.end(), r); i != end; ++i)
   {
-    const std::string x = what.str();
-    v.push_back(x);
-    if (v.size() == 10) return v;
-    start = what[0].second;
-    flags |= std::regex_constants::match_prev_avail;
-    flags |= std::regex_constants::match_not_bow; //was: boost::match_not_bob
+    v.push_back(i->str());
   }
-  */
-  v.push_back("GCC does not support std::regex yet");
   return v;
 }
-
 
 bool ribi::RegexTesterCpp11MainDialog::GetRegexMatchLine(
   const std::string &line, const std::string &regex_str) const noexcept
 {
   if (!GetRegexValid(regex_str)) return false;
-  const std::regex r(regex_str, std::regex_constants::basic);
+  const std::regex r(regex_str);
   return std::regex_match(line,r);
 }
 
@@ -76,7 +63,7 @@ std::string ribi::RegexTesterCpp11MainDialog::GetRegexReplace(
 bool ribi::RegexTesterCpp11MainDialog::GetRegexValid(
   const std::string &regex_str) const noexcept
 {
-  try { const std::regex regex_temp( regex_str, std::regex_constants::basic ); }
+  try { const std::regex regex_temp( regex_str ); }
   catch (std::regex_error& e) { return false; }
   return true;
 }

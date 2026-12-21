@@ -2,9 +2,6 @@
 #pragma GCC diagnostic ignored "-Weffc++"
 #include "regextesterqtmaindialog.h"
 
-#include <sstream>
-#include <stdexcept>
-
 #include <QRegExp>
 
 #pragma GCC diagnostic pop
@@ -47,29 +44,24 @@ std::vector<std::string> ribi::RegexTesterQtMainDialog::GetRegexMatches(
 }
 
 bool ribi::RegexTesterQtMainDialog::GetRegexMatchLine(
-  const std::string& /* line */,
-  const std::string& /* regex_str */) const
+  const std::string& line,
+  const std::string& regex_str) const
 {
-  std::stringstream msg;
-  msg << __func__ << ": Qt does not have a regex match algorithm";
-  throw std::logic_error(msg.str());
+  if (!GetRegexValid(regex_str)) return false;
+  return QRegExp(regex_str.c_str()).exactMatch(line.c_str());
 }
 
 std::string ribi::RegexTesterQtMainDialog::GetRegexReplace(
-  const std::string& /* str */,
-  const std::string& /* regex_str */,
-  const std::string& /* format_str */) const
+  const std::string& str,
+  const std::string& regex_str,
+  const std::string& format_str) const
 {
-  std::stringstream msg;
-  msg << __func__ << ": Qt does not have a regex replace algorithm";
-  throw std::logic_error(msg.str());
+  if (!GetRegexValid(regex_str)) return "";
+  return QString(str.c_str()).replace(QRegExp(regex_str.c_str()), format_str.c_str()).toStdString();
 }
 
-
 bool ribi::RegexTesterQtMainDialog::GetRegexValid(
-  const std::string& /* regex_str */) const
+  const std::string& regex_str) const
 {
-  std::stringstream msg;
-  msg << __func__ << ": TODO";
-  throw std::logic_error(msg.str());
+  return QRegExp(regex_str.c_str()).isValid();
 }

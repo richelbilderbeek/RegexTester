@@ -14,7 +14,6 @@
 #include "qtregextestermaindialog.h"
 #include "regextesterboostregexmaindialog.h"
 #include "regextesterboostxpressivemaindialog.h"
-#include "regextestercpp11maindialog.h"
 #include "regextestermaindialog.h"
 #include "regextestermenudialog.h"
 #include "regextesterqtmaindialog.h"
@@ -46,14 +45,6 @@ void ribi::QtRegexTesterMenuDialog::on_button_quit_clicked()
   close();
 }
 
-
-void ribi::QtRegexTesterMenuDialog::on_button_cpp11_clicked()
-{
-  boost::shared_ptr<RegexTesterMainDialog> d(new RegexTesterCpp11MainDialog);
-  QtRegexTesterMainDialog qd(d);
-  qd.setWindowIcon(QIcon(QPixmap(":/images/PicCpp11.png")));
-  this->ShowChild(&qd);
-}
 
 void ribi::QtRegexTesterMenuDialog::on_button_qt_clicked()
 {
